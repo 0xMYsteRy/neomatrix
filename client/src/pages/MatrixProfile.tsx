@@ -8,27 +8,27 @@ export default function MatrixProfile() {
     {
       command: 'red_pill.exe --project="E-Commerce Platform"',
       tech: 'Next.js, Stripe, PostgreSQL',
-      url: '#'
+      url: 'https://github.com/yourusername/ecommerce-platform'
     },
     {
       command: 'blue_pill.exe --project="AI Chat Bot"',
       tech: 'Python, OpenAI API, FastAPI',
-      url: '#'
+      url: 'https://github.com/yourusername/ai-chatbot'
     },
     {
       command: 'zion.exe --project="Task Management App"',
       tech: 'React, Node.js, MongoDB',
-      url: '#'
+      url: 'https://github.com/yourusername/task-manager'
     },
     {
       command: 'nebuchadnezzar.exe --project="Real-time Analytics"',
       tech: 'D3.js, WebSockets, Redis',
-      url: '#'
+      url: 'https://github.com/yourusername/analytics-dashboard'
     },
     {
       command: 'architect.exe --project="Blockchain Wallet"',
       tech: 'Solidity, Web3.js, Ethereum',
-      url: '#'
+      url: 'https://github.com/yourusername/blockchain-wallet'
     }
   ];
 
@@ -41,13 +41,13 @@ export default function MatrixProfile() {
   const handleContactClick = (type: string) => {
     switch (type) {
       case 'email':
-        window.open('mailto:neo@thematrix.com', '_blank');
+        window.open('mailto:youremail@example.com', '_blank');
         break;
       case 'github':
-        window.open('https://github.com/neo', '_blank');
+        window.open('https://github.com/yourusername', '_blank');
         break;
       case 'linkedin':
-        window.open('https://linkedin.com/in/neo', '_blank');
+        window.open('https://linkedin.com/in/yourusername', '_blank');
         break;
     }
   };

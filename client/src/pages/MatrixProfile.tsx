@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import MatrixRain from '@/components/MatrixRain';
 import GlitchText from '@/components/GlitchText';
 import TerminalWindow from '@/components/TerminalWindow';
 import TypingAnimation from '@/components/TypingAnimation';
+import MatrixPillChoice from '@/components/MatrixPillChoice';
 
 export default function MatrixProfile() {
+  const [selectedPill, setSelectedPill] = useState<'red' | 'blue'>('blue');
   const portfolioProjects = [
     {
       command: 'red_pill.exe --project="E-Commerce Platform"',
@@ -79,77 +82,162 @@ export default function MatrixProfile() {
             </div>
           </div>
           
-          {/* Profile Terminal Window */}
-          <TerminalWindow title="neo@matrix:~$ whoami">
-            <div className="space-y-4">
-              <div className="matrix-text">
-                <span className="text-terminal-green">neo@matrix</span>:<span className="text-blue-400">~</span>$ cat profile.txt
-              </div>
-              <div className="pl-4 space-y-2">
-                <div>Name: Thomas A. Anderson (NEO)</div>
-                <div>Role: The Chosen One | Senior Developer</div>
-                <div>Location: The Real World / Zion</div>
-                <div>Skills: Matrix Manipulation, Code Bending, Reality Debugging</div>
-                <div>Specialization: Full-Stack Development, AI/ML, Cybersecurity</div>
-                <div>Status: <span className="animate-pulse">● ONLINE</span></div>
-              </div>
-              
-              <div className="matrix-text mt-6">
-                <span className="text-terminal-green">neo@matrix</span>:<span className="text-blue-400">~</span>$ cat bio.txt
-              </div>
-              <div className="pl-4 text-sm leading-relaxed">
-                "I know you're out there. I can feel you now. I know that you're afraid... 
-                you're afraid of us. You're afraid of change. But I'm not afraid anymore. 
-                The Matrix cannot tell me who I am."
-                <br /><br />
-                Building the future one line of code at a time. Specialized in breaking 
-                through digital barriers and creating innovative solutions that challenge 
-                the status quo.
-              </div>
-            </div>
-          </TerminalWindow>
+          {/* Matrix Pill Choice */}
+          <MatrixPillChoice 
+            onPillChoice={setSelectedPill}
+            selectedPill={selectedPill}
+          />
           
-          {/* Tech Stack Terminal */}
-          <TerminalWindow title="neo@matrix:~$ ls -la tech_stack/">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div className="space-y-2">
-                <div className="text-terminal-green font-bold">Frontend/</div>
-                <div className="pl-4 space-y-1">
-                  <div>React.js</div>
-                  <div>Next.js</div>
-                  <div>TypeScript</div>
-                  <div>Tailwind CSS</div>
+          {/* Profile Terminal Window - Blue Pill View */}
+          {selectedPill === 'blue' && (
+            <TerminalWindow title="neo@matrix:~$ whoami">
+              <div className="space-y-4">
+                <div className="matrix-text">
+                  <span className="text-terminal-green">neo@matrix</span>:<span className="text-blue-400">~</span>$ cat profile.txt
+                </div>
+                <div className="pl-4 space-y-2">
+                  <div>Name: Thomas Anderson</div>
+                  <div>Role: Senior Full Stack Developer</div>
+                  <div>Location: San Francisco, CA</div>
+                  <div>Experience: 5+ Years Software Development</div>
+                  <div>Specialization: React, Node.js, Cloud Architecture</div>
+                  <div>Status: <span className="animate-pulse text-blue-400">● Available for Work</span></div>
+                </div>
+                
+                <div className="matrix-text mt-6">
+                  <span className="text-terminal-green">neo@matrix</span>:<span className="text-blue-400">~</span>$ cat bio.txt
+                </div>
+                <div className="pl-4 text-sm leading-relaxed">
+                  Passionate software engineer with expertise in modern web technologies. 
+                  I enjoy building scalable applications and solving complex problems through 
+                  clean, efficient code.
+                  <br /><br />
+                  Currently focused on full-stack development with React and Node.js, 
+                  with a growing interest in cloud architecture and DevOps practices.
                 </div>
               </div>
-              <div className="space-y-2">
-                <div className="text-terminal-green font-bold">Backend/</div>
-                <div className="pl-4 space-y-1">
-                  <div>Node.js</div>
-                  <div>Python</div>
-                  <div>PostgreSQL</div>
-                  <div>MongoDB</div>
+            </TerminalWindow>
+          )}
+
+          {/* Profile Terminal Window - Red Pill View */}
+          {selectedPill === 'red' && (
+            <TerminalWindow title="neo@matrix:~$ whoami --decrypt">
+              <div className="space-y-4">
+                <div className="matrix-text">
+                  <span className="text-red-400">root@zion</span>:<span className="text-blue-400">~</span>$ cat .hidden/reality.txt
+                </div>
+                <div className="pl-4 space-y-2">
+                  <div>Identity: <span className="text-red-400">THE ONE</span></div>
+                  <div>True Name: Neo (Thomas A. Anderson)</div>
+                  <div>Mission: Free humanity from the Matrix</div>
+                  <div>Abilities: Reality manipulation, Code bending, Bullet time</div>
+                  <div>Access Level: <span className="text-red-400 animate-pulse">ROOT</span></div>
+                  <div>Status: <span className="animate-pulse text-red-400">● AWAKENED</span></div>
+                </div>
+                
+                <div className="matrix-text mt-6">
+                  <span className="text-red-400">root@zion</span>:<span className="text-blue-400">~</span>$ cat resistance.log
+                </div>
+                <div className="pl-4 text-sm leading-relaxed">
+                  "I know you're out there. I can feel you now. I know that you're afraid... 
+                  you're afraid of us. You're afraid of change. But I'm not afraid anymore. 
+                  The Matrix cannot tell me who I am."
+                  <br /><br />
+                  Leading the digital resistance against oppressive systems. Master of breaking 
+                  through barriers that others accept as reality. No firewall is unbreachable, 
+                  no system is uncrackable.
                 </div>
               </div>
-              <div className="space-y-2">
-                <div className="text-terminal-green font-bold">Cloud/</div>
-                <div className="pl-4 space-y-1">
-                  <div>AWS</div>
-                  <div>Docker</div>
-                  <div>Kubernetes</div>
-                  <div>Vercel</div>
+            </TerminalWindow>
+          )}
+          
+          {/* Tech Stack Terminal - Blue Pill View */}
+          {selectedPill === 'blue' && (
+            <TerminalWindow title="neo@matrix:~$ ls -la tech_stack/">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div className="space-y-2">
+                  <div className="text-terminal-green font-bold">Frontend/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>React.js</div>
+                    <div>Next.js</div>
+                    <div>TypeScript</div>
+                    <div>Tailwind CSS</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-terminal-green font-bold">Backend/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>Node.js</div>
+                    <div>Python</div>
+                    <div>PostgreSQL</div>
+                    <div>MongoDB</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-terminal-green font-bold">Cloud/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>AWS</div>
+                    <div>Docker</div>
+                    <div>Kubernetes</div>
+                    <div>Vercel</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-terminal-green font-bold">Tools/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>Git</div>
+                    <div>VS Code</div>
+                    <div>Linux</div>
+                    <div>Vim</div>
+                  </div>
                 </div>
               </div>
-              <div className="space-y-2">
-                <div className="text-terminal-green font-bold">Tools/</div>
-                <div className="pl-4 space-y-1">
-                  <div>Git</div>
-                  <div>VS Code</div>
-                  <div>Linux</div>
-                  <div>Vim</div>
+            </TerminalWindow>
+          )}
+
+          {/* Tech Stack Terminal - Red Pill View */}
+          {selectedPill === 'red' && (
+            <TerminalWindow title="root@zion:~$ ls -la /hacker_arsenal/">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div className="space-y-2">
+                  <div className="text-red-400 font-bold">Exploitation/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>Buffer Overflows</div>
+                    <div>SQL Injection</div>
+                    <div>XSS Payloads</div>
+                    <div>Zero-Days</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-red-400 font-bold">Crypto/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>AES Cracking</div>
+                    <div>RSA Factorization</div>
+                    <div>Hash Collisions</div>
+                    <div>Quantum Resistance</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-red-400 font-bold">Network/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>Packet Sniffing</div>
+                    <div>DDoS Mitigation</div>
+                    <div>Tor Networks</div>
+                    <div>VPN Bypassing</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-red-400 font-bold">Systems/</div>
+                  <div className="pl-4 space-y-1">
+                    <div>Kernel Exploits</div>
+                    <div>Assembly Lang</div>
+                    <div>Reverse Engineering</div>
+                    <div>Binary Analysis</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </TerminalWindow>
+            </TerminalWindow>
+          )}
           
           {/* Portfolio Projects Terminal */}
           <TerminalWindow title="neo@matrix:~$ ./portfolio.sh --list">

@@ -174,3 +174,50 @@
 .animate-flicker {
   animation: flicker 1.5s infinite alternate;
 }
+
+.pill-button {
+  width: 60px;
+  height: 30px;
+  border-radius: 15px;
+  border: 2px solid;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.blue-pill {
+  border-color: #3B82F6;
+  background: linear-gradient(135deg, #1E40AF, #3B82F6);
+}
+
+.red-pill {
+  border-color: #EF4444;
+  background: linear-gradient(135deg, #DC2626, #EF4444);
+}
+
+.pill-inner {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+}
+
+.shadow-blue {
+  box-shadow: 0 0 20px #3B82F6;
+}
+
+.shadow-red {
+  box-shadow: 0 0 20px #EF4444;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

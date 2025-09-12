@@ -7,6 +7,7 @@ import MatrixPillChoice from '@/components/MatrixPillChoice';
 import { useMatrixSounds } from '@/components/MatrixSoundSystem';
 import MatrixSkillBars from '@/components/MatrixSkillBars';
 import MatrixGitHubStats from '@/components/MatrixGitHubStats';
+import MatrixContactForm from '@/components/MatrixContactForm';
 
 export default function MatrixProfile() {
   const [selectedPill, setSelectedPill] = useState<'red' | 'blue'>('blue');
@@ -431,43 +432,9 @@ export default function MatrixProfile() {
             </div>
           </TerminalWindow>
           
-          {/* Contact Terminal */}
-          <TerminalWindow title="neo@matrix:~$ contact --help">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button 
-                className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
-                onClick={() => handleContactClick('email')}
-                onMouseEnter={() => handleContactHover(true, 'email')}
-                onMouseLeave={() => handleContactHover(false, 'email')}
-                data-testid="button-email"
-              >
-                {'>'} email --send
-              </button>
-              <button 
-                className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
-                onClick={() => handleContactClick('github')}
-                onMouseEnter={() => handleContactHover(true, 'github')}
-                onMouseLeave={() => handleContactHover(false, 'github')}
-                data-testid="button-github"
-              >
-                {'>'} github --profile
-              </button>
-              <button 
-                className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
-                onClick={() => handleContactClick('linkedin')}
-                onMouseEnter={() => handleContactHover(true, 'linkedin')}
-                onMouseLeave={() => handleContactHover(false, 'linkedin')}
-                data-testid="button-linkedin"
-              >
-                {'>'} linkedin --connect
-              </button>
-            </div>
-            
-            <div className="mt-6 text-center">
-              <div className="matrix-text text-sm animate-pulse">
-                {'>'} "There is no spoon. Only code."
-              </div>
-            </div>
+          {/* Matrix Contact Terminal */}
+          <TerminalWindow title="neo@matrix:~$ ./contact_protocol.sh --secure">
+            <MatrixContactForm />
           </TerminalWindow>
           
         </div>

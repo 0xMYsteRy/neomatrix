@@ -5,6 +5,7 @@ import TerminalWindow from '@/components/TerminalWindow';
 import TypingAnimation from '@/components/TypingAnimation';
 import MatrixPillChoice from '@/components/MatrixPillChoice';
 import { useMatrixSounds } from '@/components/MatrixSoundSystem';
+import MatrixSkillBars from '@/components/MatrixSkillBars';
 
 export default function MatrixProfile() {
   const [selectedPill, setSelectedPill] = useState<'red' | 'blue'>('blue');
@@ -241,6 +242,13 @@ export default function MatrixProfile() {
             </TerminalWindow>
           )}
 
+          {/* Skills Compilation - Blue Pill View */}
+          {selectedPill === 'blue' && (
+            <TerminalWindow title="neo@matrix:~$ ./compile_skills.sh --professional">
+              <MatrixSkillBars mode="professional" />
+            </TerminalWindow>
+          )}
+
           {/* Hacking Arsenal - Red Pill View */}
           {selectedPill === 'red' && (
             <>
@@ -388,6 +396,11 @@ export default function MatrixProfile() {
                   <div className="text-red-400">[!] Neo can now fly</div>
                   <div className="text-yellow-400">[*] Agents incoming... executing evasion protocol</div>
                 </div>
+              </TerminalWindow>
+
+              {/* Hacker Skills Compilation - Red Pill View */}
+              <TerminalWindow title="root@zion:~$ ./compile_hacker_skills.sh --quantum">
+                <MatrixSkillBars mode="hacker" />
               </TerminalWindow>
             </>
           )}

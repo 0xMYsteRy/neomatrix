@@ -6,6 +6,7 @@ import TypingAnimation from '@/components/TypingAnimation';
 import MatrixPillChoice from '@/components/MatrixPillChoice';
 import { useMatrixSounds } from '@/components/MatrixSoundSystem';
 import MatrixSkillBars from '@/components/MatrixSkillBars';
+import MatrixGitHubStats from '@/components/MatrixGitHubStats';
 
 export default function MatrixProfile() {
   const [selectedPill, setSelectedPill] = useState<'red' | 'blue'>('blue');
@@ -405,6 +406,11 @@ export default function MatrixProfile() {
             </>
           )}
           
+          {/* GitHub Stats Terminal */}
+          <TerminalWindow title="neo@matrix:~$ ./github_scanner.sh --analyze">
+            <MatrixGitHubStats username="neo-developer" />
+          </TerminalWindow>
+
           {/* Portfolio Projects Terminal */}
           <TerminalWindow title="neo@matrix:~$ ./portfolio.sh --list">
             <div className="space-y-3">

@@ -4,9 +4,11 @@ interface GlitchTextProps {
   children: string;
   className?: string;
   dataText?: string;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }
 
-export default function GlitchText({ children, className = '', dataText }: GlitchTextProps) {
+export default function GlitchText({ children, className = '', dataText, onMouseEnter, onMouseLeave }: GlitchTextProps) {
   const [isGlitching, setIsGlitching] = useState(false);
 
   useEffect(() => {
@@ -22,8 +24,14 @@ export default function GlitchText({ children, className = '', dataText }: Glitc
     <div
       className={`glitch-text ${className} ${isGlitching ? 'animate-glitch' : ''}`}
       data-text={dataText || children}
-      onMouseEnter={() => setIsGlitching(true)}
-      onMouseLeave={() => setIsGlitching(false)}
+      onMouseEnter={() => {
+        setIsGlitching(true);
+        onMouseEnter?.();
+      }}
+      onMouseLeave={() => {
+        setIsGlitching(false);
+        onMouseLeave?.();
+      }}
     >
       {children}
     </div>

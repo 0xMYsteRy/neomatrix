@@ -4,9 +4,12 @@ import GlitchText from '@/components/GlitchText';
 import TerminalWindow from '@/components/TerminalWindow';
 import TypingAnimation from '@/components/TypingAnimation';
 import MatrixPillChoice from '@/components/MatrixPillChoice';
+import { useMatrixSounds } from '@/components/MatrixSoundSystem';
 
 export default function MatrixProfile() {
   const [selectedPill, setSelectedPill] = useState<'red' | 'blue'>('blue');
+  const [hoveredQuote, setHoveredQuote] = useState<string | null>(null);
+  const { playHoverEffect, playClickEffect } = useMatrixSounds();
   const portfolioProjects = [
     {
       command: 'red_pill.exe --project="E-Commerce Platform"',
@@ -36,12 +39,29 @@ export default function MatrixProfile() {
   ];
 
   const handleProjectClick = (url: string) => {
+    const quote = playClickEffect('neo');
+    setHoveredQuote(quote);
+    setTimeout(() => setHoveredQuote(null), 3000);
+    
     if (url !== '#') {
       window.open(url, '_blank');
     }
   };
 
+  const handleProjectHover = (enter: boolean) => {
+    if (enter) {
+      const quote = playHoverEffect('system');
+      setHoveredQuote(quote);
+    } else {
+      setHoveredQuote(null);
+    }
+  };
+
   const handleContactClick = (type: string) => {
+    const quote = playClickEffect('morpheus');
+    setHoveredQuote(quote);
+    setTimeout(() => setHoveredQuote(null), 3000);
+    
     switch (type) {
       case 'email':
         window.open('mailto:youremail@example.com', '_blank');
@@ -55,9 +75,30 @@ export default function MatrixProfile() {
     }
   };
 
+  const handleContactHover = (enter: boolean, type: string) => {
+    if (enter) {
+      const category = type === 'email' ? 'morpheus' : type === 'github' ? 'neo' : 'agents';
+      const quote = playHoverEffect(category);
+      setHoveredQuote(quote);
+    } else {
+      setHoveredQuote(null);
+    }
+  };
+
   return (
     <div className="bg-black text-matrix-green font-mono min-h-screen overflow-x-hidden">
       <MatrixRain />
+      
+      {/* Floating Matrix Quote Display */}
+      {hoveredQuote && (
+        <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 animate-fade-in">
+          <div className="bg-black bg-opacity-90 border border-matrix-green rounded px-4 py-2 max-w-md text-center">
+            <div className="text-matrix-green text-sm animate-pulse">
+              "{hoveredQuote}"
+            </div>
+          </div>
+        </div>
+      )}
       
       <div className="min-h-screen flex items-center justify-center p-4 relative z-10">
         <div className="max-w-4xl w-full space-y-8">
@@ -65,8 +106,13 @@ export default function MatrixProfile() {
           {/* NEO Header Section */}
           <div className="text-center mb-12">
             <GlitchText 
-              className="text-6xl md:text-8xl font-bold mb-4 animate-flicker" 
+              className="text-6xl md:text-8xl font-bold mb-4 animate-flicker cursor-pointer" 
               dataText="NEO"
+              onMouseEnter={() => {
+                const quote = playHoverEffect('neo');
+                setHoveredQuote(quote);
+              }}
+              onMouseLeave={() => setHoveredQuote(null)}
             >
               NEO
             </GlitchText>
@@ -354,6 +400,8 @@ export default function MatrixProfile() {
                   <button 
                     className="terminal-button px-4 py-2 rounded text-left matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
                     onClick={() => handleProjectClick(project.url)}
+                    onMouseEnter={() => handleProjectHover(true)}
+                    onMouseLeave={() => handleProjectHover(false)}
                     data-testid={`button-project-${index}`}
                   >
                     {'>'} {project.command}
@@ -370,6 +418,8 @@ export default function MatrixProfile() {
               <button 
                 className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
                 onClick={() => handleContactClick('email')}
+                onMouseEnter={() => handleContactHover(true, 'email')}
+                onMouseLeave={() => handleContactHover(false, 'email')}
                 data-testid="button-email"
               >
                 {'>'} email --send
@@ -377,6 +427,8 @@ export default function MatrixProfile() {
               <button 
                 className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
                 onClick={() => handleContactClick('github')}
+                onMouseEnter={() => handleContactHover(true, 'github')}
+                onMouseLeave={() => handleContactHover(false, 'github')}
                 data-testid="button-github"
               >
                 {'>'} github --profile
@@ -384,6 +436,8 @@ export default function MatrixProfile() {
               <button 
                 className="terminal-button px-4 py-3 rounded text-center matrix-text transition-all duration-300 hover:bg-matrix-green hover:text-black hover:shadow-matrix transform hover:scale-105"
                 onClick={() => handleContactClick('linkedin')}
+                onMouseEnter={() => handleContactHover(true, 'linkedin')}
+                onMouseLeave={() => handleContactHover(false, 'linkedin')}
                 data-testid="button-linkedin"
               >
                 {'>'} linkedin --connect

@@ -195,48 +195,155 @@ export default function MatrixProfile() {
             </TerminalWindow>
           )}
 
-          {/* Tech Stack Terminal - Red Pill View */}
+          {/* Hacking Arsenal - Red Pill View */}
           {selectedPill === 'red' && (
-            <TerminalWindow title="root@zion:~$ ls -la /hacker_arsenal/">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div className="space-y-2">
-                  <div className="text-red-400 font-bold">Exploitation/</div>
-                  <div className="pl-4 space-y-1">
-                    <div>Buffer Overflows</div>
-                    <div>SQL Injection</div>
-                    <div>XSS Payloads</div>
-                    <div>Zero-Days</div>
+            <>
+              <TerminalWindow title="root@zion:~$ ls -la /hacker_arsenal/">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                  <div className="space-y-2">
+                    <div className="text-red-400 font-bold">Exploitation/</div>
+                    <div className="pl-4 space-y-1">
+                      <div>Buffer Overflows</div>
+                      <div>SQL Injection</div>
+                      <div>XSS Payloads</div>
+                      <div>Zero-Days</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-red-400 font-bold">Crypto/</div>
+                    <div className="pl-4 space-y-1">
+                      <div>AES Cracking</div>
+                      <div>RSA Factorization</div>
+                      <div>Hash Collisions</div>
+                      <div>Quantum Resistance</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-red-400 font-bold">Network/</div>
+                    <div className="pl-4 space-y-1">
+                      <div>Packet Sniffing</div>
+                      <div>DDoS Mitigation</div>
+                      <div>Tor Networks</div>
+                      <div>VPN Bypassing</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-red-400 font-bold">Systems/</div>
+                    <div className="pl-4 space-y-1">
+                      <div>Kernel Exploits</div>
+                      <div>Assembly Lang</div>
+                      <div>Reverse Engineering</div>
+                      <div>Binary Analysis</div>
+                    </div>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-red-400 font-bold">Crypto/</div>
-                  <div className="pl-4 space-y-1">
-                    <div>AES Cracking</div>
-                    <div>RSA Factorization</div>
-                    <div>Hash Collisions</div>
-                    <div>Quantum Resistance</div>
+              </TerminalWindow>
+
+              {/* Network Scanning Terminal */}
+              <TerminalWindow title="root@zion:~$ nmap -sS -O target.matrix.net">
+                <div className="space-y-2 text-sm font-mono">
+                  <div className="text-red-400">Starting Nmap 7.94 ( https://nmap.org ) at {new Date().toLocaleTimeString()}</div>
+                  <div>Nmap scan report for target.matrix.net (192.168.1.100)</div>
+                  <div>Host is up (0.00043s latency).</div>
+                  <div className="text-green-400">PORT     STATE SERVICE</div>
+                  <div>21/tcp   open  ftp</div>
+                  <div>22/tcp   open  ssh</div>
+                  <div>80/tcp   open  http</div>
+                  <div>443/tcp  open  https</div>
+                  <div className="text-yellow-400">3389/tcp open  ms-wbt-server</div>
+                  <div className="text-red-400">8080/tcp open  http-proxy</div>
+                  <div className="mt-4">
+                    <span className="text-red-400">root@zion:~$</span> <span className="animate-pulse">|</span>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-red-400 font-bold">Network/</div>
-                  <div className="pl-4 space-y-1">
-                    <div>Packet Sniffing</div>
-                    <div>DDoS Mitigation</div>
-                    <div>Tor Networks</div>
-                    <div>VPN Bypassing</div>
+              </TerminalWindow>
+
+              {/* Code Execution Terminal */}
+              <TerminalWindow title="root@zion:~$ python3 exploit.py --target matrix.corp">
+                <div className="space-y-1 text-sm font-mono">
+                  <div className="text-green-400">[+] Matrix Corporate Network Penetration Tool</div>
+                  <div className="text-green-400">[+] Initializing payload injection...</div>
+                  <div className="text-yellow-400">[*] Scanning for SQL injection vulnerabilities...</div>
+                  <div className="text-green-400">[+] Found: /login.php?id= [VULNERABLE]</div>
+                  <div className="text-yellow-400">[*] Extracting database schema...</div>
+                  <div>    Table: users (id, username, password, role)</div>
+                  <div>    Table: sessions (id, user_id, token, expires)</div>
+                  <div className="text-green-400">[+] Admin credentials extracted:</div>
+                  <div className="pl-4">admin:$2b$12$8K8mJ8...</div>
+                  <div className="text-red-400">[!] Password hash cracked: 'welcome123'</div>
+                  <div className="text-green-400">[+] Access Level: ADMINISTRATOR</div>
+                  <div className="text-green-400">[+] Backdoor installed successfully</div>
+                  <div className="mt-2">
+                    <span className="text-red-400">root@zion:~$</span> <span className="animate-pulse">|</span>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-red-400 font-bold">Systems/</div>
-                  <div className="pl-4 space-y-1">
-                    <div>Kernel Exploits</div>
-                    <div>Assembly Lang</div>
-                    <div>Reverse Engineering</div>
-                    <div>Binary Analysis</div>
+              </TerminalWindow>
+
+              {/* Real-time System Monitor */}
+              <TerminalWindow title="root@zion:~$ watch -n 1 'ps aux | grep matrix'">
+                <div className="space-y-1 text-xs font-mono">
+                  <div className="text-green-400">Every 1.0s: ps aux | grep matrix</div>
+                  <div className="mt-2">
+                    <div>neo      1337  0.8  2.1  matrix-decoder  --decrypt</div>
+                    <div>neo      1338  1.2  3.4  reality-check   --validate</div>
+                    <div>neo      1339  0.3  1.8  firewall-bypass --stealth</div>
+                    <div>neo      1340  2.1  4.7  neural-interface --connect</div>
+                    <div>root     1341  0.5  2.3  agent-detector  --monitor</div>
+                    <div className="text-red-400">root     1342 15.2  8.9  reality-breach  --execute</div>
+                    <div>neo      1343  0.7  1.9  red-pill-engine --active</div>
+                  </div>
+                  <div className="mt-2 text-yellow-400">
+                    [WARNING] Agent Smith detected in sector 7G
+                  </div>
+                  <div className="text-green-400">
+                    [SUCCESS] 1,247 humans freed from pods today
                   </div>
                 </div>
-              </div>
-            </TerminalWindow>
+              </TerminalWindow>
+
+              {/* Crypto Operations Terminal */}
+              <TerminalWindow title="root@zion:~$ ./quantum-decrypt --file matrix.encrypted">
+                <div className="space-y-1 text-sm font-mono">
+                  <div className="text-blue-400">Quantum Decryption Engine v3.14</div>
+                  <div className="text-yellow-400">[*] Loading quantum entanglement keys...</div>
+                  <div className="text-green-400">[+] 2048-bit RSA key pair generated</div>
+                  <div className="text-yellow-400">[*] Applying Shor's algorithm...</div>
+                  <div>    Factoring: 2^2048 - 1</div>
+                  <div>    Progress: ████████████░░░░░░░░ 65%</div>
+                  <div className="text-green-400">[+] Prime factors found!</div>
+                  <div className="text-green-400">[+] Private key reconstructed</div>
+                  <div className="text-green-400">[+] File decrypted successfully</div>
+                  <div className="mt-2 text-red-400">
+                    CLASSIFIED: Location of Zion - Coordinates decrypted
+                  </div>
+                  <div className="text-yellow-400">
+                    [WARNING] This message will self-destruct in 30 seconds
+                  </div>
+                </div>
+              </TerminalWindow>
+
+              {/* Assembly Code Terminal */}
+              <TerminalWindow title="root@zion:~$ gcc -o matrix-exploit exploit.c && ./matrix-exploit">
+                <div className="space-y-1 text-xs font-mono">
+                  <div className="text-blue-400">Matrix Reality Exploit Compiler</div>
+                  <div className="text-green-400">[+] Compiling reality manipulation code...</div>
+                  <div className="mt-2">
+                    <div className="text-gray-400">// Assembly injection payload</div>
+                    <div>mov eax, 0xDEADBEEF</div>
+                    <div>push eax</div>
+                    <div>call bullet_time_activate</div>
+                    <div>jmp reality_bend</div>
+                    <div>nop</div>
+                  </div>
+                  <div className="mt-2 text-green-400">[+] Exploit compiled successfully</div>
+                  <div className="text-yellow-400">[*] Injecting into Matrix mainframe...</div>
+                  <div className="text-green-400">[+] Physics engine compromised</div>
+                  <div className="text-green-400">[+] Gravity.dll patched</div>
+                  <div className="text-red-400">[!] Neo can now fly</div>
+                  <div className="text-yellow-400">[*] Agents incoming... executing evasion protocol</div>
+                </div>
+              </TerminalWindow>
+            </>
           )}
           
           {/* Portfolio Projects Terminal */}

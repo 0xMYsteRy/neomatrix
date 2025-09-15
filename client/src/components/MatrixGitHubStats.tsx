@@ -28,7 +28,7 @@ interface MatrixGitHubStatsProps {
 }
 
 // Real GitHub username - can be configured via props or environment
-const DEFAULT_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || "octocat";
+const DEFAULT_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || "gitbookfan01";
 
 export default function MatrixGitHubStats({ username = DEFAULT_USERNAME }: MatrixGitHubStatsProps) {
   const [displayedStats, setDisplayedStats] = useState<string[]>([]);
